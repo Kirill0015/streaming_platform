@@ -8,28 +8,32 @@ const cargarDocumentos = async () => {
 }
 
 const marcarNav = () => {
+    let cat = "";
     const menus = document.querySelectorAll("nav a");
-    menus.forEach( e => { if ( e.id == location.pathname.split("/").pop() ) e.classList.add( "active", "bg-white" ) })
-    
+    menus.forEach( e => { 
+        if ( e.id == location.pathname.split("/")[2] ) {
+            e.classList.add( "active", "bg-white" )
+            cat = e.id; 
+        }
+    })
+    return cat;
 }
 
 const main = async () => {
-    marcarNav();
+    const categoria = marcarNav();
     
-    const documentos = await cargarDocumentos();
+    //const documentos = await cargarDocumentos();
 
-    const catalogo = new Catalogo( documentos );
-    // Funciones
-    catalogo.headerFuncionesMovil();
-    catalogo.headerFuncionesPantallasGrandes();
-    catalogo.funcionesCarrucel();
-    catalogo.funcionesBuscadores();
-    catalogo.filtrarPorGeneros();
+    const home = new Catalogo( categoria );
+    home.headerFuncionesMovil();
+    home.headerFuncionesPantallasGrandes();
+    home.funcionesBuscadores();
+    home.esElFinal();
+    home.funcionesGeneros();
 
     //home.cargarTargetas();
     //home.esconderHeader();
 }
 
-addEventListener("load", e => {
-    main();
-})
+main();
+

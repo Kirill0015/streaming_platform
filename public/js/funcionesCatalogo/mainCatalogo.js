@@ -1,12 +1,5 @@
 import { Catalogo } from "./Catalogo.js";
 
-const cargarDocumentos = async () => {
-    const categoria = location.pathname.split("/").pop();
-    const res = await fetch( "docs/" + categoria );
-    const documentos = await res.json();
-    return documentos;
-}
-
 const marcarNav = () => {
     let cat = "";
     const menus = document.querySelectorAll("nav a");
@@ -21,19 +14,26 @@ const marcarNav = () => {
 
 const main = async () => {
     const categoria = marcarNav();
-    
-    //const documentos = await cargarDocumentos();
 
-    const home = new Catalogo( categoria );
+    const urlAutocompletado = `${location.origin}/catalogo/${categoria}/autocompletado`;
+    const urlResultadosBusqueda = `${location.origin}/catalogo/${categoria}/resultadoBusqueda?busqueda=`;
+    const urlResultadosFiltradoGeneros = `${location.origin}/catalogo/${categoria}/filtrarPorGeneros`;
+    const urlpaginacion = `${location.origin}/catalogo/${categoria}/page/`;
+
+    const home = new Catalogo( categoria, urlAutocompletado, urlResultadosBusqueda, urlResultadosFiltradoGeneros, urlpaginacion );
     home.headerFuncionesMovil();
     home.headerFuncionesPantallasGrandes();
     home.funcionesBuscadores();
     home.esElFinal();
-    home.funcionesGeneros();
+    home.funcionesGeneros( `${categoria}/filtrarPorGeneros` );
 
-    //home.cargarTargetas();
-    //home.esconderHeader();
 }
 
 main();
 
+// Paginacion
+// Autocompletado
+// Busqueda
+// PaginacionBusqueda
+// Generos
+// PaginacionGeneros
